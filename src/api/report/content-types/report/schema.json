@@ -1,0 +1,77 @@
+{
+  "kind": "collectionType",
+  "collectionName": "reports",
+  "info": {
+    "singularName": "report",
+    "pluralName": "reports",
+    "displayName": "report",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "record_date": {
+      "type": "datetime",
+      "required": true
+    },
+    "mail": {
+      "type": "email"
+    },
+    "phone": {
+      "type": "biginteger"
+    },
+    "notify": {
+      "type": "boolean"
+    },
+    "photo_evidence": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos"
+      ]
+    },
+    "area": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::area.area"
+    },
+    "description": {
+      "type": "text"
+    },
+    "expoPushToken": {
+      "type": "text"
+    },
+    "status_reporte": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::status-reporte.status-reporte"
+    },
+    "evidence": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ]
+    },
+    "update_record_date": {
+      "type": "datetime"
+    },
+    "userUpdate": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "latitude": {
+      "type": "string"
+    },
+    "longitude": {
+      "type": "string"
+    }
+  }
+}

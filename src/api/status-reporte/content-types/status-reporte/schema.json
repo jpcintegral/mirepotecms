@@ -1,0 +1,17 @@
+{
+  "kind": "collectionType",
+  "collectionName": "status_reportes",
+  "info": {
+    "singularName": "status-reporte",
+    "pluralName": "status-reportes",
+    "displayName": "StatusReporte"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "nameStatus": {
+      "type": "string"
+    }
+  }
+}
