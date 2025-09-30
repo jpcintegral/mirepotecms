@@ -10,41 +10,7 @@ export default {
    *
    * This gives you an opportunity to extend code.
    */
-  register({ strapi }: { strapi: Core.Strapi } ) {
-
-     const io = require("socket.io")(strapi.server.httpServer, {
-      cors: {
-        origin: "*", // en prod cambia a tu dominio de Angular
-        methods: ["GET", "POST","PUT","DELETE"],
-      },
-    });
-
-         (strapi as any).io = io;
-     
-         io.on('connection', (socket) => {
-           console.log('Usuario conectado:', socket.id);
-     
-           socket.on('disconnect', () => {
-             console.log('Usuario desconectado:', socket.id);
-           });
-     
-           socket.on('nuevo-reporte', (data: any) => {
-             console.log('Nuevo reporte recibido:', data);
-             io.emit('nuevo-reporte', data);
-           });
-     
-           socket.on('reporte-actualizado', (data: any) => {
-             console.log('Reporte actualizado desde cliente:', data);
-             io.emit('reporte-actualizado', data);
-           });
-     
-           socket.on('eliminar-reporte', (data: any) => {
-             console.log('Reporte eliminado desde cliente:', data);
-             io.emit('eliminar-reporte', data);
-           });
-         });
-     
-         console.log('Socket.IO inicializado y listo');
+  register({ strapi }: { strapi: Core.Strapi } ) {    
 
   },
 
@@ -118,5 +84,39 @@ export default {
       
       
     });
+const io = require("socket.io")(strapi.server.httpServer, {
+    cors: {
+      origin: "*", // en prod cambia a tu dominio de Angular
+      methods: ["GET", "POST", "PUT", "DELETE"],
+    },
+  });
+
+  (strapi as any).io = io;
+
+  io.on("connection", (socket) => {
+    console.log("Usuario conectado:", socket.id);
+
+    socket.on("disconnect", () => {
+      console.log("Usuario desconectado:", socket.id);
+    });
+
+    socket.on("nuevo-reporte", (data: any) => {
+      console.log("Nuevo reporte recibido:", data);
+      io.emit("nuevo-reporte", data);
+    });
+
+    socket.on("reporte-actualizado", (data: any) => {
+      console.log("Reporte actualizado desde cliente:", data);
+      io.emit("reporte-actualizado", data);
+    });
+
+    socket.on("eliminar-reporte", (data: any) => {
+      console.log("Reporte eliminado desde cliente:", data);
+      io.emit("eliminar-reporte", data);
+    });
+  });
+
+  console.log("Socket.IO inicializado y listo");
+    
   },
 };
